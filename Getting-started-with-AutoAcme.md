@@ -129,4 +129,4 @@ To do both maintenance operations at once, run the following command:
 autoacme maintenance
 ```
 
-To ensure smooth and uninterrupted operations, run the `autoacme maintenance` command via task scheduler once a day.
+To ensure smooth and uninterrupted operations, run the `autoacme maintenance` command via task scheduler once per day. Remember to use user account with enough permissions, ie. the `CentCertUser` account from this tutorial.
