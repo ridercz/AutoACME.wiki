@@ -1,14 +1,12 @@
-## Features and Principles
-
-## Deployment Guide
 1. **Prerequisites**
+    1. Windows Server 2012 or newer
     1. Install [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) module for IIS
     1. Install [Application Request Routing](https://www.iis.net/downloads/microsoft/application-request-routing) module for IIS
     1. Install [Centralized SSL Certificate](https://www.iis.net/learn/get-started/whats-new-in-iis-8/iis-80-centralized-ssl-certificate-support-ssl-scalability-and-manageability) support to IIS
 1. **Configuration**
+    1. Configure Centralized certificate store
     1. Configure web site for handling of ACME challenges
     1. Configure rewriting rule for handling of ACME challenges
-    1. Configure Centralized certificate store
     1. Configure AutoACME using the `autoacme initcfg` command
 1. **HTTPS setup**
     1. Request and receive certificate from Let's Encrypt
@@ -17,3 +15,28 @@
     1. Renewing certificates nearing expiration
     1. Removing stale certificates and keys
     1. Synchronization with IIS
+
+## Prerequisites
+The application is designed for Windows Server 2012 and IIS 8.0 and newer. It uses [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) and [Application Request Routing](https://www.iis.net/downloads/microsoft/application-request-routing) modules for routing of ACME challenge requests.
+
+It's also recommended to use [Centralized SSL Certificate](https://www.iis.net/learn/get-started/whats-new-in-iis-8/iis-80-centralized-ssl-certificate-support-ssl-scalability-and-manageability) support, so you don't have to install the keys into system certificate store.
+
+## Configuration
+The initial configuration is quite complex, but you would need to do it only once.
+
+### Configure Centralized certificate store
+* Create folder where you want to store your PFX files (ie. `C:\CertStore\PFX`).
+* Create (local or domain) user account who would have rights to manage contents of the above folder (ie. `CentCertUser`).
+* Assign NTFS read, write and delete (or full control) rights to the folder for the user.
+* Install [Centralized SSL Certificate](https://www.iis.net/learn/get-started/whats-new-in-iis-8/iis-80-centralized-ssl-certificate-support-ssl-scalability-and-manageability)
+* Run IIS Manager and on server level select the *Centralized certificates* icon.
+* Click *Edit Feature Setting* in right sidebar.
+    * Check *Enable Centralized certificates*.
+    * Point *Physical path* to `C:\CertStore\PFX`.
+    * Setup *User name* and *Password* for the `CentCertUser`.
+    * Setup the `Certificate Private Key Password` for encryption of PFX files. You'll need this password later when configuring AutoACME.
+* Click *OK*.
+![CCS configuration](images/ccs_configuration.png)
+
+### Configure web site for handling of ACME challenges
+We need some web site, to which we would route the ACME challenge verification requests later. The web site does not need to be accessible from the Internet, just from the web server itself. In this guide we'll route all requests for `http://\*/.well-known/acme-challenge/\*` to `http://localhost/AutoACME/\*`.
