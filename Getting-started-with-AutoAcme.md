@@ -54,7 +54,7 @@ ACME requires for the file to be sent without `Content-Type` HTTP header or with
 <configuration>
     <system.webServer>
         <staticContent>
-        <mimeMap fileExtension="." mimeType="text/json" />
+            <mimeMap fileExtension="." mimeType="text/json" />
         </staticContent>
     </system.webServer>
 </configuration>
