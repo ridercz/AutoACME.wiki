@@ -17,9 +17,11 @@
     1. Synchronization with IIS
 
 ## Prerequisites
-The application is designed for Windows Server 2012 and IIS 8.0 and newer. It uses [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) and [Application Request Routing](https://www.iis.net/downloads/microsoft/application-request-routing) modules for routing of ACME challenge requests.
-
-It's also recommended to use [Centralized SSL Certificate](https://www.iis.net/learn/get-started/whats-new-in-iis-8/iis-80-centralized-ssl-certificate-support-ssl-scalability-and-manageability) support, so you don't have to install the keys into system certificate store.
+The application is designed for Windows Server 2012 and IIS 8.0 and newer. Install the following IIS components:
+* [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite)
+* [Application Request Routing](https://www.iis.net/downloads/microsoft/application-request-routing)
+* [Centralized SSL Certificates](https://www.iis.net/learn/get-started/whats-new-in-iis-8/iis-80-centralized-ssl-certificate-support-ssl-scalability-and-manageability)
+You may use [Microsoft Web Platform Installer](https://microsoft.com/web/platform) to install them at once.
 
 ## Configuration
 The initial configuration is quite complex, but you would need to do it only once.
@@ -41,3 +43,19 @@ The initial configuration is quite complex, but you would need to do it only onc
 
 ### Configure web site for handling of ACME challenges
 We need some web site, to which we would route the ACME challenge verification requests later. The web site does not need to be accessible from the Internet, just from the web server itself. In this guide we'll route all requests for `http://*/.well-known/acme-challenge/*` to `http://localhost/AutoACME/*`.
+
+We can use the preinstalled *Default Web Site* for this:
+* Create folder `C:\InetPub\wwwroot\AutoACME`
+* Assign NTFS read, write and delete (or full control) rights to that folder for the `CentCertUser` user.
+
+ACME requires for the file to be sent without `Content-Type` HTTP header or with `text/json` one (even though the content is not in JSON format). To achieve this, create file `C:\InetPub\wwwroot\AutoACME\web.config` with the following contents:
+
+    <configuration>
+    <system.webServer>
+        <staticContent>
+        <mimeMap fileExtension="." mimeType="text/json" />
+        </staticContent>
+    </system.webServer>
+    </configuration>
+
+### Configure rewriting rule for handling of ACME challenges
