@@ -42,7 +42,7 @@ The initial configuration is quite complex, but you would need to do it only onc
 ![CCS configuration](images/ccs_configuration.png)
 
 ### Configure web site for handling of ACME challenges
-We need some web site, to which we would route the ACME challenge verification requests later. The web site does not need to be accessible from the Internet, just from the web server itself. In this guide we'll route all requests for `http://*/.well-known/acme-challenge/*` to `http://localhost/AutoACME/*`.
+We need some web site, to which we would route the ACME challenge verification requests later. The web site does not need to be accessible from the Internet, just from the web server itself.
 
 We can use the preinstalled *Default Web Site* for this:
 * Create folder `C:\InetPub\wwwroot\AutoACME`
@@ -52,12 +52,30 @@ ACME requires for the file to be sent without `Content-Type` HTTP header or with
 
 ```xml
 <configuration>
-<system.webServer>
-    <staticContent>
-    <mimeMap fileExtension="." mimeType="text/json" />
-    </staticContent>
-</system.webServer>
+    <system.webServer>
+        <staticContent>
+        <mimeMap fileExtension="." mimeType="text/json" />
+        </staticContent>
+    </system.webServer>
 </configuration>
 ```
 
 ### Configure rewriting rule for handling of ACME challenges
+Now we need to configure all requests for `http://*/.well-known/acme-challenge/*` (on all web sites) to `http://localhost/AutoACME/*`. We can do it using the URL Rewrite and Application Request Routing modules of IIS.
+
+* In IIS Manager on server level select the *Application Request Routing Cache* icon.
+* Click *Edit Feature Settings* in right sidebar
+    * Check *Enable Proxy*.
+    * Click *Apply* in right sidebar.
+* In IIS Manager on server level select the *URL Rewrite* icon.
+* Click *Add Rule(s)* in right sidebar
+    * Select *Blank rule*  in the *Inbound rules* section and click *OK*.
+    * Enter the following values:
+        * Name: `ACME challenge`
+        * Pattern: `\.well-known/acme-challenge/(.*)`
+        * Action type: `Rewrite`
+        * Rewrite URL: `http://localhost/autoACME/{R:1}`
+        * Check *Stop processing of subsequent rules*
+    * Then click *Apply*.
+
+![ARR configuration](images/arr_configuration.png)
