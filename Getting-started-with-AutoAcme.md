@@ -12,8 +12,6 @@
     1. Request and receive certificate from Let's Encrypt
     1. Configure IIS to use the certificate
 1. **[Maintenance](#Maintenance)**
-    1. Renewing certificates nearing expiration
-    1. Removing stale certificates and keys
     
 ## Prerequisites
 The application is designed for Windows Server 2012 and IIS 8.0 and newer. Install the following IIS components:
@@ -93,11 +91,12 @@ Congratulations, your setup has been completed. Now you can start to use the Aut
 
 ### Request and receive certificate from Let's Encrypt
 Run the following command to request certificate for `www.example.com` (assuming that it points to your server):
-
 ```
 autoacme www.example.com
 ```
 If everything is correctly configured, after the command finishes, there should be file `C:\CertStore\PFX\www.example.com.pfx` which should contain your newly issued certificate and its private key.
+
+**Please note known bug:** The IIS Manager GUI would show error icons in list of PFX files in Centralized Certificate Store management. This is known issue affecting only the management UI, not functionality!
 
 ### Configure IIS to use the certificate
 To use the keys in PFX file via Centralized Certificates Support:
@@ -109,3 +108,25 @@ To use the keys in PFX file via Centralized Certificates Support:
 ![HTTPS configuration](images/https_configuration.png)
 
 Now you should be able to visit working `https://www.example.com/`.
+
+## Maintenance
+Let's Encrypt CA issues certificates valid for 90 days and you are supposed to renew them automatically (and thus re-verify the site control). If they are not renewed for long time (ie. because you lost control of the site), they should be purged.
+
+To renew certificates nearing expiration, run the following command:
+```
+autoacme renew
+```
+By default, certificates are renewed when they have 14 days or less of validity remaining. You can change this value in configuration file.
+
+To purge certificates after expiration, run the following command:
+```
+autoacme purge
+```
+By default, certificates are purged when they are 30 days or more after expiration. You can change this value in configuration file.
+
+To do both maintenance operations at once, run the following command:
+```
+autoacme maintenance
+```
+
+To ensure smooth and uninterrupted operations, run the `autoacme maintenance` command via task scheduler once a day.
