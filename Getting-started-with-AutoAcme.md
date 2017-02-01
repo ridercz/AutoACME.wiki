@@ -50,12 +50,14 @@ We can use the preinstalled *Default Web Site* for this:
 
 ACME requires for the file to be sent without `Content-Type` HTTP header or with `text/json` one (even though the content is not in JSON format). To achieve this, create file `C:\InetPub\wwwroot\AutoACME\web.config` with the following contents:
 
-    <configuration>
-    <system.webServer>
-        <staticContent>
-        <mimeMap fileExtension="." mimeType="text/json" />
-        </staticContent>
-    </system.webServer>
-    </configuration>
+```xml
+<configuration>
+<system.webServer>
+    <staticContent>
+    <mimeMap fileExtension="." mimeType="text/json" />
+    </staticContent>
+</system.webServer>
+</configuration>
+```
 
 ### Configure rewriting rule for handling of ACME challenges
