@@ -1,5 +1,8 @@
 The **AutoACME** project wants to bring Let's Encrypt (and possibly other ACME-based certificate services) to Windows and IIS. There is of course the [letsencrypt-win-simple](https://github.com/Lone-Coder/letsencrypt-win-simple) project, but I was not able to use it reliably for the purposes I had in mind. So I decided to write my own management solution based on the [Certes](https://github.com/fszlin/certes) library and some other technologies being part of IIS.
 
+## Download
+[Download the latest release](https://github.com/ridercz/AutoACME/releases/latest) from GitHub.
+
 ## Features
 * Fully automated operation after initial setup
 * Supports  unlimited number of servers and sites
@@ -16,6 +19,6 @@ AutoACME consists of two command-line utilities, generally intended to be run in
 
 ## Documentation
 * [[Getting started with AutoAcme]]
-* [[Command line reference for `autoacme.exe`]]
-* [[Command line reference for `aasync.exe`]]
+* [[Synchronization with IIS]]
+* [[Command line reference]]
 * [[Configuration file reference]]
