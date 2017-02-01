@@ -1,21 +1,20 @@
-1. **Prerequisites**
+1. **[Prerequisites](#Prerequisites)**
     1. Windows Server 2012 or newer
     1. Install [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) module for IIS
     1. Install [Application Request Routing](https://www.iis.net/downloads/microsoft/application-request-routing) module for IIS
     1. Install [Centralized SSL Certificate](https://www.iis.net/learn/get-started/whats-new-in-iis-8/iis-80-centralized-ssl-certificate-support-ssl-scalability-and-manageability) support to IIS
-1. **Configuration**
+1. **[Configuration](#Configuration)**
     1. Configure Centralized certificate store
     1. Configure web site for handling of ACME challenges
     1. Configure rewriting rule for handling of ACME challenges
     1. Configure AutoACME using the `autoacme initcfg` command
-1. **HTTPS setup**
+1. **[HTTPS setup](#HTTPS-setup)**
     1. Request and receive certificate from Let's Encrypt
     1. Configure IIS to use the certificate
-1. **Maintenance**
+1. **[Maintenance](#Maintenance)**
     1. Renewing certificates nearing expiration
     1. Removing stale certificates and keys
-    1. Synchronization with IIS
-
+    
 ## Prerequisites
 The application is designed for Windows Server 2012 and IIS 8.0 and newer. Install the following IIS components:
 * [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite)
@@ -79,3 +78,34 @@ Now we need to configure all requests for `http://*/.well-known/acme-challenge/*
     * Then click *Apply*.
 
 ![ARR configuration](images/arr_configuration.png)
+
+### Configure AutoACME using the `autoacme initcfg` command
+Now you need to create the AutoACME configuration file, which is called `autoacme.json` by default.
+
+* Extract the distribution ZIP archive to `C:\CertStore\AutoACME`.
+* Run the text-based configuration wizard with `autoacme initcfg` command.
+* If you followed this guide exactly, including the folder names, you can leave all values on defaults, except your e-mail address and PFX password (set during configuration of CCS).
+
+See [[Configuration file reference]] for more information about what you can set in the configuration file.
+
+## HTTPS setup
+Congratulations, your setup has been completed. Now you can start to use the AutoACME utility.
+
+### Request and receive certificate from Let's Encrypt
+Run the following command to request certificate for `www.example.com` (assuming that it points to your server):
+
+```
+autoacme www.example.com
+```
+If everything is correctly configured, after the command finishes, there should be file `C:\CertStore\PFX\www.example.com.pfx` which should contain your newly issued certificate and its private key.
+
+### Configure IIS to use the certificate
+To use the keys in PFX file via Centralized Certificates Support:
+
+* In IIS Manager, go to the bindings of the web site and add new HTTPS binding
+* Check *Use Centralized Certificate Store*
+* Most likely (unless you have plenty of IP addresses) you would like to use SNI (Server Name Indication) as well, by entering the host name and checking *Require Server Name Indication*
+
+![HTTPS configuration](images/https_configuration.png)
+
+Now you should be able to visit working `https://www.example.com/`.
