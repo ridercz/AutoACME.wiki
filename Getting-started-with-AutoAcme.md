@@ -1,6 +1,6 @@
 ## Features and Principles
 
-## Deployment Duide
+## Deployment Guide
 1. **Prerequisites**
     1. Install [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite) module for IIS
     1. Install [Application Request Routing](https://www.iis.net/downloads/microsoft/application-request-routing) module for IIS
