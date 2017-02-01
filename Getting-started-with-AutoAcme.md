@@ -37,7 +37,7 @@ The initial configuration is quite complex, but you would need to do it only onc
     * Setup the `Certificate Private Key Password` for encryption of PFX files. You'll need this password later when configuring AutoACME.
 * Click *OK*.
 
-<div style="text-align:center">![CCS configuration](images/ccs_configuration.png)</div>
+![CCS configuration](images/ccs_configuration.png)
 
 ### Configure web site for handling of ACME challenges
 We need some web site, to which we would route the ACME challenge verification requests later. The web site does not need to be accessible from the Internet, just from the web server itself. In this guide we'll route all requests for `http://*/.well-known/acme-challenge/*` to `http://localhost/AutoACME/*`.
