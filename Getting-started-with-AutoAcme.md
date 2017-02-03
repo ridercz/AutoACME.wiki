@@ -92,7 +92,7 @@ Congratulations, your setup has been completed. Now you can start to use the Aut
 ### Request and receive certificate from Let's Encrypt
 Run the following command to request certificate for `www.example.com` (assuming that it points to your server):
 ```
-autoacme www.example.com
+autoacme addhost www.example.com
 ```
 If everything is correctly configured, after the command finishes, there should be file `C:\CertStore\PFX\www.example.com.pfx` which should contain your newly issued certificate and its private key.
 
