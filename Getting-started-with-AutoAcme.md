@@ -116,7 +116,7 @@ To renew certificates nearing expiration, run the following command:
 ```
 autoacme renew
 ```
-By default, certificates are renewed when they have 14 days or less of validity remaining. You can change this value in configuration file.
+By default, certificates are renewed when they have 30 days or less of validity remaining. You can change this value in configuration file.
 
 To purge certificates after expiration, run the following command:
 ```
