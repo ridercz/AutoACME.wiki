@@ -18,6 +18,7 @@ The application is designed for Windows Server 2012 and IIS 8.0 and newer. Insta
 * [URL Rewrite](https://www.iis.net/downloads/microsoft/url-rewrite)
 * [Application Request Routing](https://www.iis.net/downloads/microsoft/application-request-routing)
 * [Centralized SSL Certificates](https://www.iis.net/learn/get-started/whats-new-in-iis-8/iis-80-centralized-ssl-certificate-support-ssl-scalability-and-manageability)
+
 You may use [Microsoft Web Platform Installer](https://microsoft.com/web/platform) to install them at once.
 
 ## Configuration
