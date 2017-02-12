@@ -2,37 +2,71 @@ The `autoacme.exe` and `aasync.exe` utilities will use file `autoacme.json` in t
 
 The file is usually created with `autoacme initcfg` command, which will guide you trough the process and set most of the values. Some options could be set only by editing the file though.
 
-## EmailAddress
+## Example of configuration file
+```json
+{
+  "EmailAddress": "hostmaster@example.com",
+  "ChallengeFolder": "C:\\InetPub\\wwwroot\\AutoACME",
+  "PfxFolder": "C:\\CertStore\\PFX",
+  "PfxPassword": "topsecret",
+  "ServerUri": "https://acme-v01.api.letsencrypt.org/directory",
+  "ChallengeVerificationRetryCount": 10,
+  "ChallengeVerificationWaitSeconds": 5,
+  "RenewDaysBeforeExpiration": 30,
+  "PurgeDaysAfterExpiration": 30,
+  "AutoSaveConfigBackup": true,
+  "Hosts": [
+    {
+      "CommonName": "www.example.com",
+      "SerialNumber": "031E9C90C5205CE217A5E78AFC8A091562E9",
+      "Thumbprint": "7D2929188562565F7887E50C634759A0E5939C62",
+      "NotBefore": "2017-01-15T18:12:00+01:00",
+      "NotAfter": "2017-04-15T19:12:00+02:00"
+    },
+    {
+      "CommonName": "www.example.org",
+      "SerialNumber": "033324C4F7E46E89C6BC2680D17C884752A6",
+      "Thumbprint": "F79BAB02A73A0F8E7078383E256AD46A64AFC3F7",
+      "NotBefore": "2017-01-17T14:50:00+01:00",
+      "NotAfter": "2017-04-17T15:50:00+02:00"
+    }
+  ]
+}
+```
+
+## Options to be set
+
+### EmailAddress
 E-mail address used for communication with the certificate authority. Is used by CA for notification about certificate expiration etc.
 
-## ChallengeFolder
+### ChallengeFolder
 Folder where the challege files are supposed to be placed. Default `C:\InetPub\wwwroot\AutoACME`. _Please note: when writing JSON, the backslashes are to be doubled for escaping, ie. `C:\\InetPub\\wwwroot\\AutoACME`._
 
-## PfxFolder
+### PfxFolder
 Folder where the resulting PFX files are stored. Default `C:\CertStore\PFX`.  _Please note: when writing JSON, the backslashes are to be doubled for escaping, ie. `C:\\CertStore\\PFX`._
 
-## PfxPassword
+### PfxPassword
 Password for additional protection of PFX files. Do not use valuable password here, as it's stored in plain text.
 
-## ServerUri
+### ServerUri
 The URI of the ACME server directory. Default is `https://acme-v01.api.letsencrypt.org/directory`, which is Let's Encrypt production endpoint.
 
-## ChallengeVerificationRetryCount
+### ChallengeVerificationRetryCount
 Number of retries when asking for challenge verification. Default is `10`.
 
-## ChallengeVerificationWaitSeconds
+### ChallengeVerificationWaitSeconds
 Number of seconds to wait between the challenge verification attempts. Default is `5` seconds.
 
-## RenewDaysBeforeExpiration
+### RenewDaysBeforeExpiration
 Number of days before expiration when certificates are going to be renewed. Default is `30` days.
 
-## PurgeDaysAfterExpiration
+### PurgeDaysAfterExpiration
 Number of days after expiration when unrenewed certificates are deleted. Default is `30` days.
 
-## AutoSaveConfigBackup
+### AutoSaveConfigBackup
 When set to `true` (default), old version of configuration file is saved with `.old` suffix (ie. `autoacme.json.old`).
 
-## Hosts collection
+### Hosts collection
 You are not supposed to edit this part of file manually. It contains list of hosts managed by AutoACME. The hosts have the following properties:
 
 * `CommonName` - the common name (hostname) of certificate.
