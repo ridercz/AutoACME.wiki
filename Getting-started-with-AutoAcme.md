@@ -46,18 +46,6 @@ We can use the preinstalled *Default Web Site* for this:
 * Create folder `C:\InetPub\wwwroot\AutoACME`
 * Assign NTFS read, write and delete (or full control) rights to that folder for the `CentCertUser` user.
 
-ACME requires for the file to be sent without `Content-Type` HTTP header or with `text/json` one (even though the content is not in JSON format). To achieve this, create file `C:\InetPub\wwwroot\AutoACME\web.config` with the following contents:
-
-```xml
-<configuration>
-    <system.webServer>
-        <staticContent>
-            <mimeMap fileExtension="." mimeType="text/json" />
-        </staticContent>
-    </system.webServer>
-</configuration>
-```
-
 ### Configure rewriting rule for handling of ACME challenges
 Now we need to configure all requests for `http://*/.well-known/acme-challenge/*` (on all web sites) to `http://localhost/AutoACME/*`. We can do it using the URL Rewrite and Application Request Routing modules of IIS.
 
@@ -86,6 +74,18 @@ Now you need to create the AutoACME configuration file, which is called `autoacm
 * If you followed this guide exactly, including the folder names, you can leave all values on defaults, except your e-mail address and PFX password (set during configuration of CCS).
 
 See [[Configuration file reference]] for more information about what you can set in the configuration file.
+
+ACME requires for the file to be sent without `Content-Type` HTTP header or with `text/json` one (even though the content is not in JSON format). To achieve this, `initcfg` command will create `web.config` file in configured folder (ie. `C:\InetPub\wwwroot\AutoACME\web.config`) with the following contents:
+
+```xml
+<configuration>
+    <system.webServer>
+        <staticContent>
+            <mimeMap fileExtension="." mimeType="text/json" />
+        </staticContent>
+    </system.webServer>
+</configuration>
+```
 
 ## HTTPS setup
 Congratulations, your setup has been completed. Now you can start to use the AutoACME utility.
