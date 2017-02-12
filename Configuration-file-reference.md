@@ -1,1 +1,43 @@
-TBD
+The `autoacme.exe` and `aasync.exe` utilities will use file `autoacme.json` in the same folder unless specified otherwise with the `/cfg:filename` switch. This file contains both the configuration and database of managed hosts. 
+
+The file is usually created with `autoacme initcfg` command, which will guide you trough the process and set most of the values. Some options could be set only by editing the file though.
+
+## EmailAddress
+E-mail address used for communication with the certificate authority. Is used by CA for notification about certificate expiration etc.
+
+## ChallengeFolder
+Folder where the challege files are supposed to be placed. Default `C:\InetPub\wwwroot\AutoACME`. _Please note: when writing JSON, the backslashes are to be doubled for escaping, ie. `C:\\InetPub\\wwwroot\\AutoACME`._
+
+## PfxFolder
+Folder where the resulting PFX files are stored. Default `C:\CertStore\PFX`.  _Please note: when writing JSON, the backslashes are to be doubled for escaping, ie. `C:\\CertStore\\PFX`._
+
+## PfxPassword
+Password for additional protection of PFX files. Do not use valuable password here, as it's stored in plain text.
+
+## ServerUri
+The URI of the ACME server directory. Default is `https://acme-v01.api.letsencrypt.org/directory`, which is Let's Encrypt production endpoint.
+
+## ChallengeVerificationRetryCount
+Number of retries when asking for challenge verification. Default is `10`.
+
+## ChallengeVerificationWaitSeconds
+Number of seconds to wait between the challenge verification attempts. Default is `5` seconds.
+
+## RenewDaysBeforeExpiration
+Number of days before expiration when certificates are going to be renewed. Default is `30` days.
+
+## PurgeDaysAfterExpiration
+Number of days after expiration when unrenewed certificates are deleted. Default is `30` days.
+
+## AutoSaveConfigBackup
+When set to `true` (default), old version of configuration file is saved with `.old` suffix (ie. `autoacme.json.old`).
+
+## Hosts collection
+You are not supposed to edit this part of file manually. It contains list of hosts managed by AutoACME. The hosts have the following properties:
+
+* `CommonName` - the common name (hostname) of certificate.
+* `SerialNumber` - the certificate serial Number.
+* `Thumbprint` - SHA-1 thumbprint of the certificate.
+* `NotBefore` and `NotAfter` - certificate validity periods.
+
+Values stored in this collection are used to determine when the certificate should be renewed.
