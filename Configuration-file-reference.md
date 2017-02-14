@@ -9,6 +9,7 @@ The file is usually created with `autoacme initcfg` command, which will guide yo
   "ChallengeFolder": "C:\\InetPub\\wwwroot\\AutoACME",
   "PfxFolder": "C:\\CertStore\\PFX",
   "PfxPassword": "topsecret",
+  "PemFolder": null,
   "ServerUri": "https://acme-v01.api.letsencrypt.org/directory",
   "ChallengeVerificationRetryCount": 10,
   "ChallengeVerificationWaitSeconds": 5,
@@ -40,13 +41,19 @@ The file is usually created with `autoacme initcfg` command, which will guide yo
 E-mail address used for communication with the certificate authority. Is used by CA for notification about certificate expiration etc.
 
 ### ChallengeFolder
-Folder where the challege files are supposed to be placed. Default `C:\InetPub\wwwroot\AutoACME`. _Please note: when writing JSON, the backslashes are to be doubled for escaping, ie. `C:\\InetPub\\wwwroot\\AutoACME`._
+Folder where the challege files are supposed to be placed. Default `C:\InetPub\wwwroot\AutoACME`.
+_Please note: when writing JSON, the backslashes are to be doubled for escaping, ie. `C:\\InetPub\\wwwroot\\AutoACME`._
 
 ### PfxFolder
-Folder where the resulting PFX files are stored. Default `C:\CertStore\PFX`.  _Please note: when writing JSON, the backslashes are to be doubled for escaping, ie. `C:\\CertStore\\PFX`._
+Folder where the resulting PFX files are stored. Default `C:\CertStore\PFX`. If set to `null`, no PFX files are generated. Typically, Centralized Certificate Store is pointed to this folder.
+ _Please note: when writing JSON, the backslashes are to be doubled for escaping, ie. `C:\\CertStore\\PFX`._
 
 ### PfxPassword
 Password for additional protection of PFX files. Do not use valuable password here, as it's stored in plain text.
+
+### PemFolder
+Folder where the resulting CRT and PEM files are stored, ie. `C:\CertStore\PEM`. If set to `null`, no CRT and PEM files are generated. Option to create CRT and PEM files is intended for server software without PFX support.
+ _Please note: when writing JSON, the backslashes are to be doubled for escaping, ie. `C:\\CertStore\\PEM`._
 
 ### ServerUri
 The URI of the ACME server directory. Default is `https://acme-v01.api.letsencrypt.org/directory`, which is Let's Encrypt production endpoint.
