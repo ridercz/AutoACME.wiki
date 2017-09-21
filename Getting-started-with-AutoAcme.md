@@ -50,7 +50,7 @@ We can use the preinstalled *Default Web Site* for this:
 Now we need to configure all requests for `http://*/.well-known/acme-challenge/*` (on all web sites) to `http://localhost/AutoACME/*`. We can do it using the URL Rewrite and Application Request Routing modules of IIS.
 
 * In IIS Manager on server level select the *Application Request Routing Cache* icon.
-* Click *Edit Feature Settings* in right sidebar
+* Click *Server Proxy Settings* in right sidebar
     * Check *Enable Proxy*.
     * Click *Apply* in right sidebar.
 * In IIS Manager on server level select the *URL Rewrite* icon.
