@@ -79,11 +79,16 @@ ACME requires for the file to be sent without `Content-Type` HTTP header or with
 
 ```xml
 <configuration>
-    <system.webServer>
-        <staticContent>
-            <mimeMap fileExtension="." mimeType="text/json" />
-        </staticContent>
-    </system.webServer>
+  <system.webServer>
+    <staticContent>
+      <!--
+        ACME server requires that the verification file is served either without
+        Content-Type header or with "text/json". This setting ensures that.
+      -->
+      <remove fileExtension="." />
+      <mimeMap fileExtension="." mimeType="text/json" />
+    </staticContent>
+  </system.webServer>
 </configuration>
 ```
 
