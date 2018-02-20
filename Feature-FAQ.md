@@ -4,7 +4,7 @@ This feature-related FAQ. For general FAQ for this project see [www.autoacme.net
 
 Historically, my stance was not to support SAN certificates. ([explanation](https://github.com/ridercz/AutoACME/issues/4)). However, the [recently entacted restriction](https://letsencrypt.org/docs/rate-limits/) of 20 certificates per domain changed my position. It still does not make sense from IIS+CCS perspective, but it DOES make sense by allowing to get certificates for 2000 hosts instead of 20 hosts.
 
-So I'll think about how I can implement this into AutoACME. Don't get your hopes too high, though. I maintain this project in my spare time mainly to solve my personal requirements and this isn't one of them, so it does not have high priority. Of course, you are more than welcome to join the development efforts.
+So I'll think about how I can implement this into AutoACME. Don't get your hopes too high, though. I maintain this project in my spare time, mainly to solve my personal requirements and this isn't one of them, so it does not have high priority. Of course, you are more than welcome to join the development efforts.
 
 ## Will AutoACME support wildcard certificates (*.example.com)?
 
