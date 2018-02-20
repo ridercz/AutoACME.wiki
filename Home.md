@@ -11,7 +11,8 @@ The **AutoACME** project wants to bring Let's Encrypt (and possibly other ACME-b
 * Does not interact with IIS setup during operation
 * Allows use of certificates outside of IIS and web
 * Supports web farms
-See the [Feature FAQ](Feature-FAQ) for discussion about currently unavailable features, namelu SAN and wildcard certificates.
+
+> See the [Feature FAQ](Feature-FAQ) for discussion about currently unavailable features, namely SAN and wildcard certificates.
 
 ## Architecture
 AutoACME consists of two command-line utilities, generally intended to be run in non-interactive mode from batch files or scheduled tasks
