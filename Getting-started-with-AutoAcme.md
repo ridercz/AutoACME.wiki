@@ -66,6 +66,14 @@ Now we need to configure all requests for `http://*/.well-known/acme-challenge/*
 
 ![ARR configuration](images/arr_configuration.png)
 
+#### Authentication, Authorization and URL Rewriting
+
+Although the above rules do their best, they are not completely foolproof and do not work fully with absolutely all configurations. There are two areas where your app should cooperate, or at least don't get in the way.
+
+**Authentication and authorization** should be configured so it will allow anonymous access to `/.well-known/acme-challenge/` (or even better to entire `~/.well-known` folder).
+
+**URL rewriting too early** is also a problem. If you do your URL rewriting right, it should just work. But if you do it for example in `BeginRequest` event, you have to add the same exception as above.
+
 ### Configure AutoACME using the `autoacme initcfg` command
 Now you need to create the AutoACME configuration file, which is called `autoacme.json` by default.
 
