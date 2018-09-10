@@ -1,14 +1,16 @@
 In a web farm scenario, the centralized certificate store is usually configured on a UNC path so that all servers have access to the same PFX files.
 
-Since the web farm has several (usually redundant) web servers which shall not have special roles, running a scheduled AutoACME instance on one server is not a desirable configuration. Configuring AutoACME on all servers (which then may concurrently try to renew certificates) would cause issues and therefore not be a suitable configuration either. Also, for security reasons, you may want to restrict write access to the certificate store UNC path used by the web farm servers.
+Since the web farm has several (usually redundant) web servers which shall not have special roles, running a scheduled AutoACME instance on one server is not a desirable configuration. Configuring AutoACME on all servers (which then may concurrently try to renew certificates) would cause issues and it is therefore not a suitable configuration either. Also, for security reasons, you may want to restrict write access to the certificate store UNC path used by the web farm servers.
 
 To deal with this kind of setup, AutoACME can be installed and configured on a back-end server which is independent of the web farm servers. That server does not need to be exposed to the internet directly, and it does not even require IIS to be installed.
 
 ### Differences in configuration compared to [getting started with AutoACME](Getting-started-with-AutoAcme)
 
-**Prerequisites** for the web farm servers are identical. The server running AutoACME however only needs Windows Server 2012 or newer; IIS is not required.
+#### Prerequisites
 
-**Configuration**
+Identical for the web farm servers (they require the IIS modules). The server running AutoACME however only needs Windows Server 2012 or newer; IIS is not required.
+
+#### Configuration
 
 * **Configure Centralized certificate store**
 
@@ -31,7 +33,7 @@ To deal with this kind of setup, AutoACME can be installed and configured on a b
 
   *Note:* Make sure that the firewall on the AutoACME back-end server does allow incoming requests on port 80 from the web farm servers. If you have additional network-level firewalls between the web farm servers and the back-end server, also configure a rule to allow this access.
 
-### Maintenance
+#### Maintenance
 
 These steps only need to be done on the single AutoACME back-end server. The challenges should come through from the web farm server to the AutoACME application like so (extract of the AutoACME console output):
 
