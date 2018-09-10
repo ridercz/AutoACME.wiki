@@ -6,6 +6,8 @@ The file is usually created with `autoacme initcfg` command, which will guide yo
 ```json
 {
   "EmailAddress": "hostmaster@example.com",
+  "SelfHostChallenge": false,
+  "SelfHostUrlPrefix": "http://+:80/Temporary_Listen_Addresses/AutoACME/",
   "ChallengeFolder": "C:\\InetPub\\wwwroot\\AutoACME",
   "PfxFolder": "C:\\CertStore\\PFX",
   "PfxPassword": "topsecret",
@@ -40,8 +42,16 @@ The file is usually created with `autoacme initcfg` command, which will guide yo
 ### EmailAddress
 E-mail address used for communication with the certificate authority. Is used by CA for notification about certificate expiration etc.
 
+### SelfHostChallenge
+The self-hosted mode controls whether the application shall temporarily act as HTTP server to host the challenge without writing a challenge file to disk. This mode does not require IIS to serve the challenge files.
+
+### SelfHostUrlPrefix
+When in self-hosted mode, this determines the URL to be used for the local HTTP server. To work correctly, the URL reservation needs to be registered appropriately (see [add-urlacl](https://docs.microsoft.com/en-us/windows/desktop/http/add-urlacl) for details).
+
+By default, a URL below the [default WCF URL](https://docs.microsoft.com/en-us/dotnet/framework/wcf/feature-details/how-to-replace-the-wcf-url-reservation-with-a-restricted-reservation) is used so that no additional reservation is required on a default .NET install.
+
 ### ChallengeFolder
-Folder where the challege files are supposed to be placed. Default `C:\InetPub\wwwroot\AutoACME`.
+Folder where the challenge files are supposed to be placed when not running in self-hosted mode. Default `C:\InetPub\wwwroot\AutoACME`.
 
 _Please note: when writing JSON, the backslashes are to be doubled for escaping, ie. `C:\\InetPub\\wwwroot\\AutoACME`._
 
