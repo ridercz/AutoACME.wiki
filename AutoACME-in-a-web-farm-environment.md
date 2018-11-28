@@ -33,7 +33,7 @@ In this mode, AutoACME provides a HTTP server endpoint which replies to incoming
 
   *To be performed on the AutoACME back-end server.* Since IIS is not used, skip the part about configuring the `Content-Type` header. Instead, edit the configuration file as follows:
 
-  - `"PfxFolder":` Path accessed by the web farm hosts via UNC, but with write access by the user running AutoACME (remember to use a suitable user for the scheduled task, too)
+  - `"PfxFolder":` Path accessed by the web farm hosts via UNC, but with write access by the user running AutoACME (remember to use a suitable user for the scheduled task, too).
   - `"SelfHostChallenge": true`
 
   *Note:* Make sure that the firewall on the AutoACME back-end server does allow incoming requests on port 80 from the web farm servers. If you have additional network-level firewalls between the web farm servers and the back-end server, also configure a rule to allow this access.
@@ -79,7 +79,7 @@ In this mode, AutoACME creates temporary DNS TXT challenge records in a dedicate
 
 * **Configure rewriting rule for handling of ACME challenges**
 
-  *Do not configure a web site for ACME challenges.* Instead, configure DNS CNAME records on each domain and sub-domain to be managed like so:
+  *Do not configure a rewriting rule for handling of ACME challenges.* Instead, configure DNS CNAME records on each domain and sub-domain to be managed like so:
   - `_acme-challenge.example.com CNAME example.com.acme.company.com.`
   - `_acme-challenge.www.example.com CNAME www.example.com.acme.company.com.`
   - `_acme-challenge.test.example.com CNAME test.example.com.acme.company.com.`
@@ -88,10 +88,10 @@ In this mode, AutoACME creates temporary DNS TXT challenge records in a dedicate
 
   *To be performed on the AutoACME back-end server.* Since IIS is not used, skip the part about configuring the `Content-Type` header. Instead, edit the configuration file as follows:
 
-  - `"PfxFolder":` Path accessed by the web farm hosts via UNC, but with write access by the user running AutoACME (remember to use a suitable user for the scheduled task, too)
+  - `"PfxFolder":` Path accessed by the web farm hosts via UNC, but with write access by the user running AutoACME (remember to use a suitable user for the scheduled task, too).
   - `"DnsChallenge": true`
-  - `"DnsServer":` Name of the Microsoft DNS Server (for WMI)
-  - `"DnsDomain":` Name of the AMCE domain on the DNS server (`acme.company.com`)
+  - `"DnsServer":` Name of the Microsoft DNS Server (for WMI).
+  - `"DnsDomain":` Name of the AMCE domain on the DNS server (`acme.company.com`).
 
 #### Maintenance
 
