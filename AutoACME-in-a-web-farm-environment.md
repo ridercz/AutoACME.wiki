@@ -104,3 +104,7 @@ These steps only need to be done on the single AutoACME back-end server. The cha
 Processing certificate:
 ```
 Configuring a scheduled task is highly suggested. The web farm servers do not require maintenance in regards of AutoACME.
+
+## Operation with DNS and self-hosted HTTP fallback
+
+Both operation modes can be configured as described here simultaneously. In this case, AutoACME will test the DNS setup first and fall back to self-hosted HTTP if the DNS setup fails. This allows for mixed setups, for instance when sites without full DNS control are to be managed by AutoACME.
