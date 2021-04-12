@@ -5,14 +5,14 @@ The **AutoACME** project wants to bring Let's Encrypt (and possibly other ACME-b
 
 ## Features
 * Fully automated operation after initial setup
-* Supports  unlimited number of servers and sites
+* Supports unlimited number of servers and sites
 * Does not require any modification of web sites
 * Does not require administration rights 
 * Does not interact with IIS setup during operation
 * Allows use of certificates outside of IIS and web
 * Supports web farms
-
-> See the [Feature FAQ](Feature-FAQ) for discussion about currently unavailable features, namely SAN and wildcard certificates.
+* Supports SAN (multiple host names) certificates
+* Supports wildcard certificates (requires DNS challenge)
 
 ## Architecture
 AutoACME consists of two command-line utilities, generally intended to be run in non-interactive mode from batch files or scheduled tasks
@@ -24,3 +24,4 @@ AutoACME consists of two command-line utilities, generally intended to be run in
 * [[Synchronization with IIS]]
 * [[Command line reference]]
 * [[Configuration file reference]]
+* [[AutoACME in a web farm environment]] (advanced)
