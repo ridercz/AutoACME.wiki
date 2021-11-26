@@ -12,7 +12,7 @@ The file is usually created with `autoacme initcfg` command, which will guide yo
   "PfxFolder": "C:\\CertStore\\PFX",
   "PfxPassword": "topsecret",
   "PemFolder": null,
-  "ServerUri": "https://acme-v01.api.letsencrypt.org/directory",
+  "ServerUriV2": "https://acme-v02.api.letsencrypt.org/directory",
   "ChallengeVerificationRetryCount": 10,
   "ChallengeVerificationWaitSeconds": 5,
   "RenewDaysBeforeExpiration": 30,
@@ -68,8 +68,8 @@ Folder where the resulting CRT and PEM files are stored, ie. `C:\CertStore\PEM`.
 
  _Please note: when writing JSON, the backslashes are to be doubled for escaping, ie. `C:\\CertStore\\PEM`._
 
-### ServerUri
-The URI of the ACME server directory. Default is `https://acme-v01.api.letsencrypt.org/directory`, which is Let's Encrypt production endpoint.
+### ServerUriV2
+The URI of the ACME server directory. Default is `https://acme-v02.api.letsencrypt.org/directory`, which is Let's Encrypt production endpoint.
 
 ### ChallengeVerificationRetryCount
 Number of retries when asking for challenge verification. Default is `10`.
